@@ -18,17 +18,13 @@ form.addEventListener('submit', async (event) => {
   submitButton.textContent = 'sending to hecker...';
 
   try {
-    const ajaxEndpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-    const formValues = Object.fromEntries(new FormData(form).entries());
-    const response = await fetch(ajaxEndpoint, {
+    const response = await fetch(form.action, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(formValues),
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
     });
-    if (!response.ok) throw new Error(`Submission failed: ${response.status}`);
+    const payload = await response.json().catch(() => ({ success: false }));
+    if (!response.ok || payload.success !== true) throw new Error(`Submission failed: ${response.status}`);
 
     form.reset();
     popupTitle.textContent = 'hecker has received your application.';
