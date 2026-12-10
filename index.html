@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hecker — professional hecking services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=GFS+Didot:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow"></div>
+    <main class="site-shell">
+      <header class="hero-frame">
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+        <div class="vine top-vine">❧ ──────── ❧ ──────── ❧ ────────</div>
+        <div class="vine left-vine">❧<br>❦<br>✽<br>❧<br>✦</div>
+        <div class="hero-content">
+          <div class="avatar">
+            <img src="profile.jpg" alt="Hecker profile picture" />
+          </div>
+          <div class="intro">
+            <p class="hello">hello i am hecker</p>
+            <h1>Profesional Hecking Services</h1>
+          </div>
+        </div>
+        <div class="vine bottom-vine">❧ ──────── ❧ ──────── ❧ ──────── ❧</div>
+      </header>
+
+      <div class="content-grid">
+        <aside class="sidebar">
+          <nav aria-label="Main navigation">
+            <a class="active" href="#home">Home</a>
+            <a href="#photos">view photos of me</a>
+          </nav>
+          <div class="sidebar-cat" aria-hidden="true">
+            <span>ᓚᘏᗢ</span>
+          </div>
+        </aside>
+
+        <section class="profile" id="home">
+          <p class="payment"><strong>Payment in Bitcoin</strong><em>OR friendship</em></p>
+          <p class="label">My skills:</p>
+          <p class="skill">hecking</p>
+
+          <form class="friend-form" id="friend-form" action="https://formsubmit.co/xerr502@gmail.com" method="POST">
+            <h2>FILL THIS OUT I WILL DM AND ADD YOU AS FRIEND!!!! <span>(WE CAN HANG OUT AFTER AS FRIENDS MAYBE JUST TO TALK AFTER THE HECK IS COMPLETE)</span></h2>
+            <label>Full Name*<input required name="name" autocomplete="name" /></label>
+            <label>Instagram username*<input required name="instagram" placeholder="@username" /></label>
+            <label>How much Bitcoin do you have?<select name="bitcoin"><option>a little bit</option><option>a suspicious amount</option><option>friendship only</option></select></label>
+            <label>Why should hecker heck for you?<textarea name="message" rows="3" maxlength="280" placeholder="280 characters max"></textarea></label>
+            <button type="submit">submit to hecker</button>
+            <p class="confirmation" aria-live="polite"></p>
+          </form>
+
+          <section class="gallery" id="photos" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">pictures of me</h2>
+            <div class="gallery-grid">
+              <figure><button class="gallery-item" type="button" data-full="hecker-discord-vs-irl.webp" data-caption="me online vs me irl"><img src="hecker-discord-vs-irl.webp" alt="Hecker Discord versus IRL meme" /></button><figcaption>me online vs me irl</figcaption></figure>
+              <figure><button class="gallery-item" type="button" data-full="belu-hecker.jpg" data-caption="best friends bro"><img src="belu-hecker.jpg" alt="Beluga and Hecker chat meme" /></button><figcaption>best friends bro</figcaption></figure>
+              <figure><button class="gallery-item" type="button" data-full="hecker1.jpg" data-caption="hecker resting"><img src="hecker1.jpg" alt="Hecker cat resting" /></button><figcaption>hecker resting</figcaption></figure>
+              <figure><button class="gallery-item" type="button" data-full="SillyHeckerHehe.webp" data-caption="silly hecker hehe"><img src="SillyHeckerHehe.webp" alt="Silly Hecker cat in a bathtub" /></button><figcaption>silly hecker hehe</figcaption></figure>
+              <figure><button class="gallery-item" type="button" data-full="profile.jpg" data-caption="professional hecker"><img src="profile.jpg" alt="Hecker profile photo" /></button><figcaption>professional hecker</figcaption></figure>
+            </div>
+          </section>
+
+          <p class="instagram">instagram: <a href="https://www.instagram.com/realheckerrr/" target="_blank" rel="noreferrer">@realheckerrr</a></p>
+        </section>
+      </div>
+
+      <footer>© hecker cinematic universe · best viewed while being very mysterious</footer>
+    </main>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Hecker image viewer">
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+      <button class="lightbox-arrow previous" type="button" aria-label="Previous image">‹</button>
+      <figure><img id="lightbox-image" src="" alt="" /><figcaption id="lightbox-caption"></figcaption></figure>
+      <button class="lightbox-arrow next" type="button" aria-label="Next image">›</button>
+    </div>
+    <div class="hecker-popup" id="hecker-popup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="hecker-popup-title">
+      <div class="hecker-popup-card">
+        <button class="hecker-popup-close" type="button" aria-label="Close message">×</button>
+        <img src="profile.jpg" alt="Hecker" />
+        <p id="hecker-popup-title">hecker has received your application.</p>
+        <p class="hecker-popup-detail">i will add you as friend when i am done hecking. maybe.</p>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
