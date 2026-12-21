@@ -11,11 +11,11 @@ async function request(path, options = {}) {
 async function refresh() {
   const admins = await request('/rest/v1/analytics_admins?select=user_id&limit=1');
   if (!admins.length) throw new Error('This account has no administrator access.');
-  const rows = await request('/rest/v1/visitor_events?select=created_at,page,device,browser,latitude,longitude,accuracy_m&order=created_at.desc&limit=100');
+  const rows = await request('/rest/v1/visitor_events?select=created_at,page,device,device_model,os,browser,latitude,longitude,accuracy_m&order=created_at.desc&limit=100');
   const tbody = document.querySelector('tbody'); tbody.replaceChildren();
   for (const row of rows) {
     const tr = document.createElement('tr');
-    for (const key of ['created_at','page','device','browser','latitude','longitude','accuracy_m']) {
+    for (const key of ['created_at','page','device','device_model','os','browser','latitude','longitude','accuracy_m']) {
       const td = document.createElement('td'); td.textContent = key === 'created_at' ? new Date(row[key]).toLocaleString() : row[key] ?? '—'; tr.append(td);
     }
     tbody.append(tr);

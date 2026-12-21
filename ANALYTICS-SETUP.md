@@ -1,6 +1,7 @@
 # Activate analytics
 
 1. In the project's Supabase SQL Editor, run `analytics-setup.sql` once. No visitor data has been collected by this setup.
+   Then run `analytics-device-update.sql` to add optional model and operating-system fields. For existing installations, run only this update file. Existing records will show blanks for the new fields. Updated clients ask for consent again before collecting the expanded metadata.
 2. In Authentication > Users, create your admin user with an email and password. Keep the password private. Copy the user's UUID.
 3. Run this separately in the SQL Editor, replacing the placeholder:
 
