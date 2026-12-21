@@ -3,8 +3,10 @@ import { projectUrl, publishableKey } from './supabase-config.js';
 const key = 'hecker-analytics-consent-v1';
 let choice = null;
 try { choice = JSON.parse(localStorage.getItem(key)); } catch {}
-const banner = document.createElement('section');
-banner.className = 'privacy-banner';
+if (!choice || typeof choice.allowed !== 'boolean') choice = null;
+const banner = document.createElement('dialog');
+banner.className = 'consent-dialog';
+banner.id = 'privacy-dialog';
 banner.setAttribute('aria-label', 'Privacy choices');
 banner.innerHTML = `<h2>my website, your choice.</h2>
   <p>Allow me to store this page visit, device category and browser in my private Supabase dashboard for site analytics. No names or persistent visitor IDs. You can use the website without accepting.</p>
@@ -13,11 +15,18 @@ banner.innerHTML = `<h2>my website, your choice.</h2>
   <div><button type="button" data-choice="allow">Allow selected</button><button type="button" data-choice="decline">Decline analytics</button></div>
   <p class="privacy-status" role="status"></p>`;
 document.body.append(banner);
-banner.hidden = !!choice;
 const settings = document.createElement('button');
 settings.type = 'button'; settings.className = 'privacy-settings'; settings.textContent = 'privacy choices';
+settings.setAttribute('aria-haspopup', 'dialog');
+settings.setAttribute('aria-controls', banner.id);
 document.querySelector('footer')?.append(settings);
-settings.addEventListener('click', () => { banner.hidden = false; });
+function openPrivacyChoices() {
+  if (!banner.open) banner.showModal();
+  banner.querySelector('[data-choice="allow"]').focus();
+}
+settings.addEventListener('click', openPrivacyChoices);
+banner.addEventListener('close', () => settings.focus());
+if (!choice) openPrivacyChoices();
 
 async function recordVisit(withLocation = false) {
   const ua = navigator.userAgent;
@@ -41,7 +50,7 @@ async function recordVisit(withLocation = false) {
 banner.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', async () => {
   choice = { allowed: button.dataset.choice === 'allow' };
   try { localStorage.setItem(key, JSON.stringify(choice)); } catch {}
-  banner.hidden = true;
+  banner.close();
   const share = banner.querySelector('#share-location').checked;
   banner.querySelector('#share-location').checked = false;
   if (choice.allowed) recordVisit(share).catch(() => {});
