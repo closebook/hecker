@@ -2,6 +2,10 @@ import { projectUrl, publishableKey } from './supabase-config.js';
 const login = document.querySelector('#admin-login');
 const panel = document.querySelector('#admin-data');
 const status = document.querySelector('#admin-status');
+const tableRegion = document.querySelector('.admin-table');
+tableRegion.tabIndex = 0;
+tableRegion.setAttribute('role', 'region');
+tableRegion.setAttribute('aria-label', 'Visitor analytics, scroll horizontally to view all columns');
 let token = null;
 for (const label of ['Display', 'Preferences', 'Hardware estimates', 'Language / region settings']) {
   const heading = document.createElement('th'); heading.textContent = label;
