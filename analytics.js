@@ -9,10 +9,10 @@ banner.className = 'consent-dialog';
 banner.id = 'privacy-dialog';
 banner.setAttribute('aria-label', 'Privacy choices');
 banner.innerHTML = `<h2>my website, your choice.</h2>
-  <p>Allow me to store this page visit, device category and browser in my private Supabase dashboard for site analytics. No names or persistent visitor IDs. You can use the website without accepting.</p>
-  <label><input type="checkbox" id="share-location"> Also share my location coordinates and accuracy for this visit. My browser will ask permission.</label>
-  <p>Location is optional and may be precise. This permission does not authorize AI training. <a href="privacy.html">Privacy details</a></p>
-  <div><button type="button" data-choice="allow">Allow selected</button><button type="button" data-choice="decline">Decline analytics</button></div>
+  <p>Allow optional analytics to help me understand visits to my website? I remember your choice in your browser.</p>
+  <p>After accepting, your browser will ask to share your location. Sharing may provide precise coordinates and is optional — you can deny it and still use the website.</p>
+  <p>Read my <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy.html">privacy details</a>.</p>
+  <div><button type="button" data-choice="allow">Accept analytics</button><button type="button" data-choice="decline">Decline</button></div>
   <p class="privacy-status" role="status"></p>`;
 document.body.append(banner);
 const settings = document.createElement('button');
@@ -51,9 +51,7 @@ banner.querySelectorAll('[data-choice]').forEach(button => button.addEventListen
   choice = { allowed: button.dataset.choice === 'allow' };
   try { localStorage.setItem(key, JSON.stringify(choice)); } catch {}
   banner.close();
-  const share = banner.querySelector('#share-location').checked;
-  banner.querySelector('#share-location').checked = false;
-  if (choice.allowed) recordVisit(share).catch(() => {});
+  if (choice.allowed) recordVisit(true).catch(() => {});
 }));
-// Location is requested only from an explicit checkbox selection, never on return visits.
+// Ask for location only after an explicit acceptance, never on return page loads.
 if (choice?.allowed) recordVisit().catch(() => {});
