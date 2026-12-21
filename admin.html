@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hecker — private dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="admin-shell"><a href="index.html" class="gallery-link">← my website</a><h1>my control room</h1>
+<form id="admin-login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form>
+<p id="admin-status" role="status"></p>
+<section id="admin-data" hidden><button id="refresh">Refresh</button> <button id="logout">Sign out</button><p>Latest 100 consenting visits. Browser and device are approximate. Coordinates are shown only when visitors opt in.</p><div class="admin-table"><table><thead><tr><th>Time</th><th>Page</th><th>Device</th><th>Browser</th><th>Latitude</th><th>Longitude</th><th>Accuracy (m)</th></tr></thead><tbody></tbody></table></div><button id="delete-old">Delete records older than 30 days</button></section>
+</main><script type="module" src="admin.js"></script></body></html>
