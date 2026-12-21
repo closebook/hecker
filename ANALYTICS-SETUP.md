@@ -1,5 +1,9 @@
 # Activate analytics
 
+## Environment fields update
+
+For an existing installation, run `analytics-environment-update.sql` after the device update, then deploy `analytics.js`, `admin.js`, `admin.html`, `privacy.html`, and `terms.html`. It adds display, preferences, hardware estimates, and language/time-zone settings. Consent is requested again using version 3. Existing records remain intact and show blanks for missing environment data. This SQL does not need the original setup to be rerun.
+
 1. In the project's Supabase SQL Editor, run `analytics-setup.sql` once. No visitor data has been collected by this setup.
    Then run `analytics-device-update.sql` to add optional model and operating-system fields. For existing installations, run only this update file. Existing records will show blanks for the new fields. Updated clients ask for consent again before collecting the expanded metadata.
 2. In Authentication > Users, create your admin user with an email and password. Keep the password private. Copy the user's UUID.

@@ -3,6 +3,10 @@ const login = document.querySelector('#admin-login');
 const panel = document.querySelector('#admin-data');
 const status = document.querySelector('#admin-status');
 let token = null;
+for (const label of ['Display', 'Preferences', 'Hardware estimates', 'Language / region settings']) {
+  const heading = document.createElement('th'); heading.textContent = label;
+  document.querySelector('thead tr').append(heading);
+}
 async function request(path, options = {}) {
   const response = await fetch(projectUrl + path, { ...options, headers: { apikey: publishableKey, 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
   if (!response.ok) throw new Error('Request failed. Check login, admin access, and database setup.');
@@ -11,12 +15,24 @@ async function request(path, options = {}) {
 async function refresh() {
   const admins = await request('/rest/v1/analytics_admins?select=user_id&limit=1');
   if (!admins.length) throw new Error('This account has no administrator access.');
-  const rows = await request('/rest/v1/visitor_events?select=created_at,page,device,device_model,os,browser,latitude,longitude,accuracy_m&order=created_at.desc&limit=100');
+  const rows = await request('/rest/v1/visitor_events?select=created_at,page,device,device_model,os,browser,latitude,longitude,accuracy_m,environment&order=created_at.desc&limit=100');
   const tbody = document.querySelector('tbody'); tbody.replaceChildren();
   for (const row of rows) {
     const tr = document.createElement('tr');
     for (const key of ['created_at','page','device','device_model','os','browser','latitude','longitude','accuracy_m']) {
       const td = document.createElement('td'); td.textContent = key === 'created_at' ? new Date(row[key]).toLocaleString() : row[key] ?? '—'; tr.append(td);
+    }
+    for (const group of ['display', 'preferences', 'hardware', 'locale']) {
+      const td = document.createElement('td');
+      const details = row.environment?.[group];
+      if (details && typeof details === 'object' && !Array.isArray(details)) {
+        for (const [label, value] of Object.entries(details)) {
+          const line = document.createElement('div');
+          line.textContent = `${label.replaceAll('_', ' ')}: ${value == null ? 'unavailable' : Array.isArray(value) ? value.join(', ') : String(value)}`;
+          td.append(line);
+        }
+      } else td.textContent = '—';
+      tr.append(td);
     }
     tbody.append(tr);
   }

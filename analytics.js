@@ -1,6 +1,6 @@
 import { projectUrl, publishableKey } from './supabase-config.js';
 
-const key = 'hecker-analytics-consent-v2';
+const key = 'hecker-analytics-consent-v3';
 let choice = null;
 try { choice = JSON.parse(localStorage.getItem(key)); } catch {}
 if (!choice || typeof choice.allowed !== 'boolean') choice = null;
@@ -9,8 +9,10 @@ banner.className = 'consent-dialog';
 banner.id = 'privacy-dialog';
 banner.setAttribute('aria-label', 'Privacy choices');
 banner.innerHTML = `<h2>my website, I have cookies for ya!!!</h2>
-  <p>I want you to accept the cookies to make your user experiance the best ever!!!</p>
-  <div><button type="button" data-choice="allow">Accept cookies</button>
+  <p>Help me understand visits by allowing optional analytics: page, device, browser, display, preferences, hardware estimates, language and time-zone settings. Your choice is remembered in browser storage.</p>
+  <p>After accepting, your browser may ask to share location. Coordinates can be precise; sharing them is optional.</p>
+  <p>Read my <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy.html">privacy details</a>.</p>
+  <div><button type="button" data-choice="allow">Accept analytics</button><button type="button" data-choice="decline">Decline</button></div>
   <p class="privacy-status" role="status"></p>`;
 document.body.append(banner);
 const settings = document.createElement('button');
@@ -49,9 +51,24 @@ async function recordVisit(withLocation = false) {
     }
   } catch { /* Model access is optional and unavailable on many browsers. */ }
   Object.assign(payload, { p_model: model?.slice(0, 100) || null, p_os: os.slice(0, 50) });
+  const preference = (query) => typeof matchMedia === 'function' ? matchMedia(query).matches : null;
+  let timezone = null;
+  try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+  payload.p_environment = {
+    display: { screen_width: screen.width, screen_height: screen.height,
+      viewport_width: innerWidth, viewport_height: innerHeight,
+      pixel_ratio: devicePixelRatio, orientation: screen.orientation?.type || null },
+    preferences: { color_scheme: preference('(prefers-color-scheme: dark)') ? 'dark' : preference('(prefers-color-scheme: light)') ? 'light' : 'unknown',
+      reduced_motion: preference('(prefers-reduced-motion: reduce)'),
+      contrast: preference('(prefers-contrast: more)') ? 'more' : preference('(prefers-contrast: less)') ? 'less' : 'no preference / unsupported' },
+    hardware: { logical_processors: navigator.hardwareConcurrency ?? null, memory_gb: navigator.deviceMemory ?? null },
+    locale: { language: navigator.language?.slice(0, 50) || null,
+      languages: (navigator.languages || []).slice(0, 5).map(value => value.slice(0, 50)),
+      timezone, utc_offset_minutes: -new Date().getTimezoneOffset() },
+  };
   // Re-check consent in case it was withdrawn while awaiting location permission.
   if (!choice?.allowed) return;
-  const response = await fetch(`${projectUrl}/rest/v1/rpc/record_visit_v2`, {
+  const response = await fetch(`${projectUrl}/rest/v1/rpc/record_visit_v3`, {
     method: 'POST', headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
