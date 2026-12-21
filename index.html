@@ -33,7 +33,7 @@
           <nav aria-label="Main navigation">
             <a class="active" href="index.html">Home</a>
             <a href="whoami.html">whoami</a>
-            <a href="#photos">view photos of me</a>
+            <a href="gallery.html">view photos of me</a>
           </nav>
           <div class="sidebar-cat" aria-hidden="true">
             <span>ᓚᘏᗢ</span>
@@ -44,6 +44,8 @@
           <p class="payment"><strong>Payment in Bitcoin</strong><em>OR friendship</em></p>
           <p class="label">My skills:</p>
           <p class="skill">hecking</p>
+
+
 
           <form class="friend-form" id="friend-form" action="https://form.taxi/s/7mkmkg8b" method="POST">
             <h2>FILL THIS OUT I WILL DM AND ADD YOU AS FRIEND!!!! <span>(WE CAN HANG OUT AFTER AS FRIENDS MAYBE JUST TO TALK AFTER THE HECK IS COMPLETE)</span></h2>
@@ -57,6 +59,7 @@
 
           <section class="gallery" id="photos" aria-labelledby="gallery-title">
             <h2 id="gallery-title">pictures of me</h2>
+            <p><a class="gallery-link" href="gallery.html">view the full gallery →</a></p>
             <div class="gallery-grid">
               <figure><button class="gallery-item" type="button" data-full="hecker-discord-vs-irl.webp" data-caption="me online vs me irl"><img src="hecker-discord-vs-irl.webp" alt="Hecker Discord versus IRL meme" /></button><figcaption>me online vs me irl</figcaption></figure>
               <figure><button class="gallery-item" type="button" data-full="belu-hecker.jpg" data-caption="best friends bro"><img src="belu-hecker.jpg" alt="Beluga and Hecker chat meme" /></button><figcaption>best friends bro</figcaption></figure>
@@ -70,7 +73,10 @@
         </section>
       </div>
 
-      <footer>i can heck anything. except my own sleep schedule.</footer>
+      <footer class="home-footer">
+        <p>i can heck anything. except my own sleep schedule.</p>
+        <div class="visitor-counter"><span>visits to my website:</span> <script>if (window.location.hostname === 'realhecker.vercel.app') { document.write('<script src="https://counter.websiteout.com/js/22/0/0/0"><\/script>'); } else { document.write('available on the published site'); }</script><noscript>enable javascript to see the count</noscript></div>
+      </footer>
     </main>
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Hecker image viewer">
       <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>

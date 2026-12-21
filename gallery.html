@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>my photos — hecker</title><link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow"></div><main class="site-shell">
+    <header class="hero-frame"><div class="hero-content"><div class="avatar"><img src="profile.jpg" alt="Hecker profile picture" /></div></div></header>
+    <div class="content-grid">
+      <aside class="sidebar"><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="whoami.html">whoami</a><a class="active" href="gallery.html" aria-current="page">view photos of me</a></nav></aside>
+      <section class="photo-archive">
+        <p class="archive-kicker">✦ hecker's personal collection ✦</p><h1>pictures of me</h1>
+        <p class="archive-intro">my finest moments, questionable screenshots, and my best friend. click a picture to take a closer look.</p>
+        <div class="archive-grid">
+          <figure><button class="archive-item" data-caption="best friends bro"><img src="belu-hecker.jpg" alt="Beluga and Hecker chat about being best friends" /></button><figcaption><span>01 / discord</span> best friends bro</figcaption></figure>
+          <figure><button class="archive-item" data-caption="beluga forgot the password"><img src="beluga-hecker-password.jpg" alt="A Discord chat between Hecker and Beluga about a forgotten password" /></button><figcaption><span>02 / discord</span> beluga forgot again</figcaption></figure>
+          <figure><button class="archive-item" data-caption="a very suspicious giveaway"><img src="beluga-hecker-chat.webp" alt="Fan-made Discord conversation with Beluga and Hecker" /></button><figcaption><span>03 / fan-made discord chat</span> a very suspicious giveaway</figcaption></figure>
+          <figure><button class="archive-item" data-caption="me online vs me irl"><img src="hecker-discord-vs-irl.webp" alt="Hecker Discord versus real life meme" /></button><figcaption><span>04 / meme</span> me online vs me irl</figcaption></figure>
+          <figure><button class="archive-item" data-caption="silly hecker hehe"><img src="SillyHeckerHehe.webp" alt="Hecker cat in a bathtub" /></button><figcaption><span>05 / photo</span> silly hecker hehe</figcaption></figure>
+          <figure><button class="archive-item" data-caption="hecker resting"><img src="hecker1.jpg" alt="Hecker cat resting" /></button><figcaption><span>06 / photo</span> professional break</figcaption></figure>
+          <figure><button class="archive-item" data-caption="professional hecker"><img src="profile.jpg" alt="Hecker profile photo" /></button><figcaption><span>07 / portrait</span> my good side</figcaption></figure>
+        </div>
+      </section>
+    </div><footer class="home-footer">
+      <p>i can heck anything. except my own sleep schedule.</p>
+      <div class="visitor-counter"><span>visits to my website:</span> <script>if (window.location.hostname === 'realhecker.vercel.app') { document.write('<script src="https://counter.websiteout.com/js/22/0/0/0"><\/script>'); } else { document.write('available on the published site'); }</script><noscript>enable javascript to see the count</noscript></div>
+    </footer>
+  </main>
+  <dialog class="archive-viewer" aria-label="Photo viewer"><button class="archive-close" aria-label="Close photo viewer">×</button><button class="archive-prev" aria-label="Previous photo">‹</button><figure><img alt="" /><figcaption></figcaption></figure><button class="archive-next" aria-label="Next photo">›</button></dialog>
+  <script src="gallery.js"></script>
+</body></html>
