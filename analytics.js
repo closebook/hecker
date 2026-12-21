@@ -8,11 +8,9 @@ const banner = document.createElement('dialog');
 banner.className = 'consent-dialog';
 banner.id = 'privacy-dialog';
 banner.setAttribute('aria-label', 'Privacy choices');
-banner.innerHTML = `<h2>my website, your choice.</h2>
-  <p>Allow optional analytics of page visits, browser, operating system and device model (when available)? I remember your choice in your browser.</p>
-  <p>After accepting, your browser will ask to share your location. Sharing may provide precise coordinates and is optional — you can deny it and still use the website.</p>
-  <p>Read my <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy.html">privacy details</a>.</p>
-  <div><button type="button" data-choice="allow">Accept analytics</button><button type="button" data-choice="decline">Decline</button></div>
+banner.innerHTML = `<h2>my website, I have cookies for ya!!!</h2>
+  <p>I want you to accept the cookies to make your user experiance the best ever!!!</p>
+  <div><button type="button" data-choice="allow">Accept cookies</button>
   <p class="privacy-status" role="status"></p>`;
 document.body.append(banner);
 const settings = document.createElement('button');
