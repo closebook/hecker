@@ -28,6 +28,8 @@ banner.addEventListener('close', () => settings.focus());
 if (!choice) openPrivacyChoices();
 
 async function recordVisit(withLocation = false) {
+  // Only submit pages supported by the current database schema.
+  if (!['/', '/index.html', '/whoami.html', '/gallery.html'].includes(location.pathname)) return;
   const ua = navigator.userAgent;
   const payload = {
     p_page: location.pathname,

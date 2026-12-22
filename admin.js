@@ -24,7 +24,7 @@ async function refresh() {
   for (const row of rows) {
     const tr = document.createElement('tr');
     for (const key of ['created_at','page','device','device_model','os','browser','latitude','longitude','accuracy_m']) {
-      const td = document.createElement('td'); td.textContent = key === 'created_at' ? new Date(row[key]).toLocaleString() : row[key] ?? '—'; tr.append(td);
+      const td = document.createElement('td'); td.textContent = key === 'created_at' ? new Date(row[key]).toLocaleString() : row[key] ?? '-'; tr.append(td);
     }
     for (const group of ['display', 'preferences', 'hardware', 'locale']) {
       const td = document.createElement('td');
@@ -35,7 +35,7 @@ async function refresh() {
           line.textContent = `${label.replaceAll('_', ' ')}: ${value == null ? 'unavailable' : Array.isArray(value) ? value.join(', ') : String(value)}`;
           td.append(line);
         }
-      } else td.textContent = '—';
+      } else td.textContent = '-';
       tr.append(td);
     }
     tbody.append(tr);
